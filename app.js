@@ -32,6 +32,8 @@ const TASKS = [
 ];
 
 const STORAGE_KEY = "toefl-checkin-v1";
+const PLAN_START = "2026-07-07";
+const PLAN_END = "2026-08-22";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -156,9 +158,9 @@ const renderCalendar = () => {
   const grid = $("#calendarGrid");
   grid.innerHTML = "";
 
-  const end = new Date(`${todayKey()}T00:00:00`);
-  const start = new Date(end);
-  start.setDate(end.getDate() - 29);
+  const start = new Date(`${PLAN_START}T00:00:00`);
+  const end = new Date(`${PLAN_END}T00:00:00`);
+  const current = todayKey();
 
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
     const key = d.toISOString().slice(0, 10);
@@ -171,6 +173,11 @@ const renderCalendar = () => {
     cell.dataset.level = level;
     cell.title = `${key}：${percent}%`;
     cell.innerHTML = `<strong>${d.getMonth() + 1}/${d.getDate()}</strong><span>${percent}%</span>`;
+
+    if (key === current) {
+      cell.setAttribute("aria-current", "date");
+    }
+
     grid.appendChild(cell);
   }
 };
