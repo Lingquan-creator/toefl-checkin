@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOEFL Daily Check-in</title>
+  <meta name="description" content="简洁大方的托福每日学习任务打卡程序。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TOEFL Daily Check-in</p>
+        <h1>每天完成一点，平台期就会松动。</h1>
+        <p class="subtitle">
+          按“口语优先、写作拉升、听力精修、阅读保温”的规划打卡，记录连续学习天数与任务完成率。
+        </p>
+      </div>
+
+      <div class="hero-card" aria-label="今日学习概览">
+        <p id="todayLabel" class="today-label">Today</p>
+        <strong id="progressText">0%</strong>
+        <span>今日完成度</span>
+        <div class="progress" aria-hidden="true">
+          <div id="progressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="学习统计">
+      <article>
+        <span id="streakDays">0</span>
+        <p>连续打卡</p>
+      </article>
+      <article>
+        <span id="monthDone">0</span>
+        <p>本月完成天数</p>
+      </article>
+      <article>
+        <span id="totalMinutes">0</span>
+        <p>累计分钟</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>今日任务</h2>
+          <p>建议每天 2.5–3 小时，完成后点击圆点打卡。</p>
+        </div>
+        <button id="resetToday" class="ghost">重置今日</button>
+      </div>
+
+      <div id="taskList" class="task-list"></div>
+
+      <form id="noteForm" class="note-form">
+        <label for="dailyNote">今日复盘</label>
+        <textarea id="dailyNote" rows="4" placeholder="今天最卡的是口语流利度、写作展开，还是听力结构？"></textarea>
+        <button type="submit">保存复盘</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>30 天学习热力图</h2>
+          <p>颜色越深，说明当天完成率越高。</p>
+        </div>
+        <button id="exportData" class="ghost">导出数据</button>
+      </div>
+      <div id="calendarGrid" class="calendar-grid" aria-label="最近30天学习记录"></div>
+    </section>
+
+    <section class="panel compact">
+      <h2>本周训练原则</h2>
+      <ul class="rules">
+        <li><strong>口语：</strong>录音 → 转写 → 修改 → 复录，低质量刷 20 题不如高质量改 4 题。</li>
+        <li><strong>写作：</strong>先练主体段，重点检查主谓一致、句子过长、例子是否具体。</li>
+        <li><strong>听力：</strong>练结构复述，听完必须能说出主旨、分论点、例子和转折。</li>
+        <li><strong>阅读：</strong>只做保温，复盘错题证据和干扰项。</li>
+      </ul>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <article class="task">
+      <button class="check" type="button" aria-label="完成任务"></button>
+      <div>
+        <h3></h3>
+        <p></p>
+      </div>
+      <span class="minutes"></span>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
